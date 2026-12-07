@@ -57,7 +57,7 @@ $judul_awal = isset( $_GET['judul'] ) ? sanitize_text_field( wp_unslash( $_GET['
 					<div class="fc-form-row">
 						<div class="fc-field">
 							<label for="fc_reg_judul"><?php esc_html_e( 'Judul Pelatihan', 'fresh-consultant' ); ?></label>
-							<input type="text" id="fc_reg_judul" name="fc_judul" data-summary="<?php esc_attr_e( 'Judul Pelatihan', 'fresh-consultant' ); ?>" value="<?php echo esc_attr( $judul_awal ); ?>" placeholder="<?php esc_attr_e( 'Masukan judul pelatihan', 'fresh-consultant' ); ?>">
+							<input type="text" id="fc_reg_judul" name="fc_judul" data-summary="<?php esc_attr_e( 'Judul Pelatihan', 'fresh-consultant' ); ?>" value="<?php echo esc_attr( $judul_awal ); ?>" placeholder="<?php esc_attr_e( 'Masukkan judul pelatihan', 'fresh-consultant' ); ?>">
 							<span class="fc-field-msg"></span>
 						</div>
 						<div class="fc-field">
@@ -69,7 +69,7 @@ $judul_awal = isset( $_GET['judul'] ) ? sanitize_text_field( wp_unslash( $_GET['
 
 					<div class="fc-field">
 						<label for="fc_reg_perusahaan"><?php esc_html_e( 'Nama Perusahaan', 'fresh-consultant' ); ?> <span class="req">*</span></label>
-						<input type="text" id="fc_reg_perusahaan" name="fc_perusahaan" data-required data-summary="<?php esc_attr_e( 'Nama Perusahaan', 'fresh-consultant' ); ?>" placeholder="<?php esc_attr_e( 'Masukan nama perusahaan', 'fresh-consultant' ); ?>" autocomplete="organization">
+						<input type="text" id="fc_reg_perusahaan" name="fc_perusahaan" data-required data-summary="<?php esc_attr_e( 'Nama Perusahaan', 'fresh-consultant' ); ?>" placeholder="<?php esc_attr_e( 'Masukkan nama perusahaan', 'fresh-consultant' ); ?>" autocomplete="organization">
 						<span class="fc-field-msg"></span>
 					</div>
 

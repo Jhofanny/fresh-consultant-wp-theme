@@ -68,7 +68,7 @@ $query = new WP_Query( $args );
 
 <section class="fc-listing">
 	<div class="fc-wrap">
-		<h2 class="fc-section-title"><?php esc_html_e( 'Semua Pelatihan', 'fresh-consultant' ); ?></h2>
+		<h1 class="fc-section-title"><?php esc_html_e( 'Semua Pelatihan', 'fresh-consultant' ); ?></h1>
 
 		<?php if ( $query->have_posts() ) : ?>
 			<div class="fc-grid">
