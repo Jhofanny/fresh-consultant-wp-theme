@@ -36,11 +36,13 @@ function fc_filter_options( $taxonomy, $selected ) {
 
 <form class="fc-filter" id="cari" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" role="search">
 	<div class="fc-filter__search">
-		<span class="fc-filter__search-ico" aria-hidden="true">
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-		</span>
-		<label class="screen-reader-text" for="fc-cari"><?php esc_html_e( 'Cari pelatihan', 'fresh-consultant' ); ?></label>
-		<input type="search" id="fc-cari" name="cari" value="<?php echo esc_attr( $filters['cari'] ); ?>" placeholder="<?php esc_attr_e( 'Cari pelatihan atau kompetensi...', 'fresh-consultant' ); ?>">
+		<div class="fc-filter__search-box">
+			<span class="fc-filter__search-ico" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+			</span>
+			<label class="screen-reader-text" for="fc-cari"><?php esc_html_e( 'Cari pelatihan', 'fresh-consultant' ); ?></label>
+			<input type="search" id="fc-cari" name="cari" value="<?php echo esc_attr( $filters['cari'] ); ?>" placeholder="<?php esc_attr_e( 'Cari pelatihan atau kompetensi...', 'fresh-consultant' ); ?>">
+		</div>
 		<button class="fc-btn" type="submit"><?php esc_html_e( 'Cari Pelatihan', 'fresh-consultant' ); ?></button>
 	</div>
 
