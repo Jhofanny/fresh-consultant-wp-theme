@@ -194,6 +194,12 @@
 				var field = input.closest('.fc-field');
 				if (field) {
 					field.classList.remove('fc-field--error');
+					// Bersihkan pesan error lama supaya tidak tertinggal
+					// setelah field dibetulkan.
+					var oldMsg = field.querySelector('.fc-field-msg');
+					if (oldMsg) {
+						oldMsg.textContent = '';
+					}
 				}
 				var value = input.value.trim();
 				if (!value) {
