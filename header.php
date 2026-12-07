@@ -15,6 +15,24 @@ $is_dark = is_front_page();
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<?php
+	/* Deskripsi meta: excerpt untuk detail pelatihan, teks tetap untuk
+	   beranda dan arsip (tagline WP situs ini kosong). */
+	$fc_desc = '';
+	if ( is_singular( 'pelatihan' ) ) {
+		$fc_desc = get_the_excerpt();
+		if ( ! $fc_desc ) {
+			$fc_desc = wp_trim_words( wp_strip_all_tags( get_post_field( 'post_content', get_queried_object_id() ) ), 25 );
+		}
+	} elseif ( is_post_type_archive( 'pelatihan' ) ) {
+		$fc_desc = __( 'Daftar program pelatihan dan sertifikasi K3 dari PT Fresh Galang Mandiri, Yogyakarta.', 'fresh-consultant' );
+	} elseif ( is_front_page() ) {
+		$fc_desc = __( 'Program pelatihan dan sertifikasi K3 dari PT Fresh Galang Mandiri, Yogyakarta. Cari pelatihan, daftar, dan raih sertifikasi Anda.', 'fresh-consultant' );
+	}
+	if ( $fc_desc ) :
+	?>
+	<meta name="description" content="<?php echo esc_attr( $fc_desc ); ?>">
+	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
 
