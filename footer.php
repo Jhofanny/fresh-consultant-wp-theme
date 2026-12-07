@@ -21,11 +21,11 @@
 			</address>
 			<div class="fc-footer__certs">
 				<div>
-					<span><?php esc_html_e( 'Terdaftar di', 'fresh-consultant' ); ?></span>
+					<span class="fc-footer__certs-label"><?php esc_html_e( 'Terdaftar di', 'fresh-consultant' ); ?></span>
 					<span class="fc-footer__badge">ALPK3 INDONESIA</span>
 				</div>
 				<div>
-					<span><?php esc_html_e( 'Tersertifikasi', 'fresh-consultant' ); ?></span>
+					<span class="fc-footer__certs-label"><?php esc_html_e( 'Tersertifikasi', 'fresh-consultant' ); ?></span>
 					<span class="fc-footer__iso-row">
 						<span class="fc-footer__badge fc-footer__badge--iso">ISO</span>
 						<span class="fc-footer__badge fc-footer__badge--iso">ISO</span>

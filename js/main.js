@@ -13,6 +13,10 @@
 (function () {
 	'use strict';
 
+	// Tandai JS aktif supaya animasi reveal boleh menyembunyikan konten
+	// sementara (tanpa JS konten langsung terlihat).
+	document.documentElement.classList.add('fc-js');
+
 	/* ---------- Tab detail + scroll-spy ---------- */
 	var tabLinks = document.querySelectorAll('.fc-tabs__link');
 	var sections = document.querySelectorAll('.fc-detail-section[data-section]');

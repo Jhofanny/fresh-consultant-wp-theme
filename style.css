@@ -113,20 +113,37 @@ button {
 	outline-offset: 2px;
 }
 
-/* Konten tetap terlihat tanpa JS: animasi hanya menambah transisi masuk. */
+/* Konten tetap terlihat tanpa JS: status awal tersembunyi hanya disetel
+   lewat JS (class .fc-js di <html>), observer mengembalikannya. */
 .reveal {
 	opacity: 1;
 	transform: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.reveal {
+	/* Hanya geser, tanpa opacity: konten tidak pernah hilang,
+	   observer hanya menganimasikan masuk. */
+	.fc-js .reveal {
+		transform: translateY(14px);
 		transition: opacity 0.5s ease, transform 0.5s ease;
 	}
-	.reveal.in {
-		opacity: 1;
+
+	.fc-js .reveal.in {
 		transform: none;
 	}
+}
+
+/* Teks hanya untuk screen reader (label form filter). */
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
 }
 
 .fc-wrap {
@@ -467,7 +484,7 @@ button {
 	gap: 32px;
 }
 
-.fc-footer__certs span {
+.fc-footer__certs-label {
 	display: block;
 	font-size: 13px;
 	color: #94a3b8;
@@ -1364,4 +1381,223 @@ button {
 	font-weight: 600;
 	text-align: right;
 	word-break: break-word;
+}
+
+/* ============================================================
+   T6 — Responsif
+   ============================================================ */
+
+@media (max-width: 1020px) {
+	/* Detail: konten + sidebar menumpuk. */
+	.fc-detail-layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 40px;
+	}
+
+	.fc-detail-sidebar {
+		position: static;
+	}
+
+	.fc-detail-hero__inner {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+
+	.fc-detail-hero__foto img {
+		height: 300px;
+	}
+
+	/* Pendaftaran: panel di atas form. */
+	.fc-reg__card {
+		grid-template-columns: 1fr;
+	}
+
+	.fc-reg__panel img {
+		height: 260px;
+	}
+
+	/* Footer: 2 kolom. */
+	.fc-footer__top {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (max-width: 820px) {
+	.fc-wrap {
+		padding: 0 16px;
+	}
+
+	/* Header: nav pindah ke baris bawah, bisa di-scroll horizontal. */
+	.fc-header__inner {
+		flex-wrap: wrap;
+		gap: 12px;
+		padding: 12px 16px;
+	}
+
+	.fc-header__logo img {
+		height: 44px;
+	}
+
+	.fc-header__nav {
+		order: 3;
+		flex-basis: 100%;
+	}
+
+	.fc-header__nav ul {
+		gap: 20px;
+		overflow-x: auto;
+		scrollbar-width: none;
+		padding-bottom: 2px;
+	}
+
+	.fc-header__nav ul::-webkit-scrollbar {
+		display: none;
+	}
+
+	.fc-header__nav a {
+		white-space: nowrap;
+	}
+
+	.fc-header__actions .fc-btn {
+		padding: 10px 18px;
+		font-size: 14px;
+	}
+
+	/* Hero daftar mengecil. */
+	.fc-hero {
+		min-height: 420px;
+	}
+
+	.fc-hero__content {
+		padding-top: 150px;
+		padding-bottom: 48px;
+	}
+
+	.fc-hero__title {
+		font-size: 30px;
+	}
+
+	/* Cari + filter menumpuk. */
+	.fc-search-wrap {
+		padding-top: 32px;
+	}
+
+	.fc-filter__search {
+		flex-wrap: wrap;
+	}
+
+	.fc-filter__search input[type="search"] {
+		flex-basis: 100%;
+	}
+
+	.fc-filter__search .fc-btn {
+		width: 100%;
+	}
+
+	.fc-filter__row select {
+		flex: 1 1 45%;
+	}
+
+	/* Grid kartu 1 kolom. */
+	.fc-grid {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	.fc-section-title {
+		font-size: 26px;
+		margin-bottom: 20px;
+	}
+
+	.fc-listing {
+		padding: 40px 0 56px;
+	}
+
+	/* Detail. */
+	.fc-detail-hero {
+		padding: 36px 0 28px;
+	}
+
+	.fc-detail-hero__text h1 {
+		font-size: 28px;
+	}
+
+	.fc-detail-meta__inner {
+		gap: 24px;
+		flex-wrap: wrap;
+	}
+
+	.fc-detail-section h2 {
+		font-size: 24px;
+	}
+
+	.fc-detail-hero__foto img {
+		height: 240px;
+	}
+
+	/* Pendaftaran. */
+	.fc-reg {
+		padding: 32px 0 56px;
+	}
+
+	.fc-reg__panel {
+		padding: 32px 24px;
+	}
+
+	.fc-reg__panel h1 {
+		font-size: 32px;
+	}
+
+	.fc-reg__panel img {
+		height: 220px;
+	}
+
+	.fc-reg__form {
+		padding: 32px 24px 40px;
+	}
+
+	.fc-reg__form h2 {
+		font-size: 24px;
+	}
+
+	.fc-form-row {
+		grid-template-columns: 1fr;
+	}
+
+	/* Footer 1 kolom. */
+	.fc-footer__top {
+		grid-template-columns: 1fr;
+		gap: 36px;
+		padding: 44px 16px 32px;
+	}
+
+	.fc-footer__bottom-inner {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+@media (max-width: 480px) {
+	.fc-hero__title {
+		font-size: 26px;
+	}
+
+	.fc-card__thumb {
+		width: 90px;
+		height: 110px;
+	}
+
+	.fc-pagination__num,
+	.fc-pagination__arrow {
+		width: 38px;
+		height: 38px;
+	}
+
+	.fc-step__actions {
+		flex-direction: column;
+	}
+
+	.fc-step__actions .fc-btn {
+		width: 100%;
+	}
 }
