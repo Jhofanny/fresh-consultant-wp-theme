@@ -437,6 +437,12 @@ button {
 	color: #fff;
 }
 
+.fc-header--dark .fc-header__toggle {
+	background: rgba(2, 6, 23, .45);
+	border-color: rgba(255, 255, 255, .5);
+	color: #fff;
+}
+
 /* ============================================================
    Footer
    ============================================================ */
@@ -677,7 +683,7 @@ button {
 }
 
 .fc-search-wrap--page {
-	padding-top: 120px;
+	padding-top: 48px;
 }
 
 .fc-filter__search {
