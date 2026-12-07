@@ -1441,6 +1441,7 @@ button {
 	.fc-header__nav {
 		order: 3;
 		flex-basis: 100%;
+		min-width: 0; /* supaya menu bisa menyusut & di-scroll, bukan memaksa lebar halaman */
 	}
 
 	.fc-header__nav ul {

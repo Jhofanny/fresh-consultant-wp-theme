@@ -12,8 +12,6 @@ while ( have_posts() ) :
 
 	$post_id    = get_the_ID();
 	$tanggal    = get_post_meta( $post_id, '_fc_tanggal', true );
-	$tempat     = get_post_meta( $post_id, '_fc_tempat', true );
-	$durasi     = get_post_meta( $post_id, '_fc_durasi', true );
 	$modul      = get_post_meta( $post_id, '_fc_modul', true );
 	$syarat     = get_post_meta( $post_id, '_fc_persyaratan', true );
 	$fasilitas  = get_post_meta( $post_id, '_fc_fasilitas', true );
@@ -56,7 +54,7 @@ while ( have_posts() ) :
 	<section class="fc-detail-hero">
 		<div class="fc-wrap fc-detail-hero__inner">
 			<div class="fc-detail-hero__text">
-				<h1><?php the_title(); ?></h1>
+				<h1><?php echo esc_html( get_the_title() ); ?></h1>
 
 				<?php if ( $is_sert ) : ?>
 					<p class="fc-detail-hero__badge">

@@ -42,7 +42,7 @@ if ( '' === $tanggal ) {
 	</a>
 	<div class="fc-card__body">
 		<h3 class="fc-card__title">
-			<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+			<a href="<?php the_permalink(); ?>"><?php echo esc_html( get_the_title() ); ?></a>
 		</h3>
 		<p class="fc-card__meta">
 			<?php echo esc_html( $kategori ); ?>
