@@ -142,7 +142,7 @@
 		var steps = Array.prototype.slice.call(stepsForm.querySelectorAll('.fc-step'));
 		var current = 0;
 
-		var progressFill = stepsForm.querySelector('[data-fc-progress]');
+		var progressSegs = stepsForm.querySelectorAll('[data-fc-seg]');
 		var stepLabel = stepsForm.querySelector('[data-fc-step-label]');
 		var stepName = stepsForm.querySelector('[data-fc-step-name]');
 		var stepNames = ['Kebutuhan Pelatihan', 'Data Kontak', 'Pesan & Konfirmasi'];
@@ -152,8 +152,10 @@
 			steps.forEach(function (step, i) {
 				step.hidden = i !== index;
 			});
-			if (progressFill) {
-				progressFill.style.width = ((index + 1) / steps.length * 100) + '%';
+			if (progressSegs) {
+				progressSegs.forEach(function (seg, i) {
+					seg.classList.toggle('is-done', i <= index);
+				});
 			}
 			if (stepLabel) {
 				stepLabel.textContent = 'Langkah ' + (index + 1) + ' dari ' + steps.length;
@@ -243,12 +245,16 @@
 			});
 		});
 
-		// Bersihkan error saat pengguna mulai mengetik.
+		// Bersihkan error saat pengguna mulai mengetik; ringkasan di
+		// langkah terakhir ikut diperbarui.
 		stepsForm.querySelectorAll('input, textarea').forEach(function (input) {
 			input.addEventListener('input', function () {
 				var field = input.closest('.fc-field');
 				if (field) {
 					field.classList.remove('fc-field--error');
+				}
+				if (current === steps.length - 1) {
+					fillSummary();
 				}
 			});
 		});

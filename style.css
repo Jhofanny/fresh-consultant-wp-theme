@@ -1215,3 +1215,153 @@ button {
 .fc-related .fc-grid {
 	margin-bottom: 0;
 }
+
+/* ============================================================
+   T5 — Halaman pendaftaran 3 langkah
+   ============================================================ */
+
+.fc-reg {
+	padding: 64px 0 88px;
+	background: #f8fafc;
+}
+
+.fc-reg__card {
+	display: grid;
+	grid-template-columns: 380px minmax(0, 1fr);
+	background: #fff;
+	border-radius: 20px;
+	overflow: hidden;
+	box-shadow: var(--fc-shadow);
+}
+
+/* Panel kiri navy */
+.fc-reg__panel {
+	background: linear-gradient(180deg, #0a1a33 0%, #060d1f 100%);
+	color: #fff;
+	padding: 48px 40px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.fc-reg__panel h1 {
+	color: #fff;
+	font-size: 40px;
+	line-height: 1.2;
+	margin: 0;
+}
+
+.fc-reg__panel p {
+	color: #cbd5e1;
+	font-size: 18px;
+	margin: 0 0 24px;
+}
+
+.fc-reg__panel img {
+	margin-top: auto;
+	width: 100%;
+	height: 380px;
+	object-fit: cover;
+	object-position: center 20%;
+	border-radius: 14px;
+}
+
+/* Form kanan */
+.fc-reg__form {
+	padding: 48px 56px 56px;
+}
+
+.fc-reg__form h2 {
+	font-size: 28px;
+	margin-bottom: 8px;
+}
+
+.fc-progress {
+	display: flex;
+	gap: 8px;
+	margin: 28px 0 12px;
+}
+
+.fc-progress__seg {
+	flex: 1;
+	height: 6px;
+	border-radius: 99px;
+	background: var(--fc-border);
+	transition: background 0.3s ease;
+}
+
+.fc-progress__seg.is-done {
+	background: var(--fc-green);
+}
+
+.fc-reg__meta {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	color: var(--fc-muted);
+	font-size: 14px;
+	margin-bottom: 32px;
+}
+
+.fc-step__title {
+	color: var(--fc-blue);
+	font-size: 20px;
+	font-weight: 600;
+	border-bottom: 1px solid var(--fc-border);
+	padding-bottom: 12px;
+	margin-bottom: 26px;
+}
+
+.fc-form-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 20px;
+}
+
+.fc-step__actions {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	margin-top: 12px;
+}
+
+.fc-step__actions--end {
+	justify-content: flex-end;
+}
+
+.fc-summary__title {
+	font-size: 17px;
+	margin-bottom: 12px;
+}
+
+.fc-summary {
+	background: #f8fafc;
+	border: 1px solid var(--fc-border);
+	border-radius: 12px;
+	padding: 6px 20px;
+	margin-bottom: 24px;
+}
+
+.fc-summary__row {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 11px 0;
+	font-size: 15px;
+}
+
+.fc-summary__row + .fc-summary__row {
+	border-top: 1px solid var(--fc-border);
+}
+
+.fc-summary__row span {
+	color: var(--fc-muted);
+	flex-shrink: 0;
+}
+
+.fc-summary__row strong {
+	color: var(--fc-title);
+	font-weight: 600;
+	text-align: right;
+	word-break: break-word;
+}
