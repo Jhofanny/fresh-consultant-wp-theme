@@ -1,0 +1,595 @@
+/*
+Theme Name: Fresh Consultant
+Theme URI: https://freshconsultant.example
+Author: Jhofanny
+Author URI: https://meyzel.my.id
+Description: Tema WordPress untuk PT Fresh Galang Mandiri (Fresh Consultant) — perusahaan pelatihan dan sertifikasi K3 di Yogyakarta. Menampilkan daftar pelatihan dengan cari/filter/pagination, halaman detail pelatihan, dan pendaftaran 3 langkah.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 7.1
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: fresh-consultant
+Tags: training, education, custom-post-type, responsive
+*/
+
+/* ============================================================
+   Token brand — diambil dari screenshot desain
+   ============================================================ */
+:root {
+	--fc-navy: #060d1f;        /* footer gelap */
+	--fc-panel: #0a1a33;       /* panel / overlay hero */
+	--fc-blue: #1d4ed8;        /* tombol & aksen */
+	--fc-blue-hover: #1e40af;
+	--fc-blue-soft: #dbeafe;   /* badge */
+	--fc-bg: #ffffff;
+	--fc-bg-alt: #eef2f8;      /* latar seksi alternatif */
+	--fc-border: #e2e8f0;
+	--fc-title: #0f172a;
+	--fc-text: #475569;
+	--fc-muted: #94a3b8;
+	--fc-green: #22c55e;       /* progress sukses */
+	--fc-red: #dc2626;         /* pesan error */
+	--fc-radius-card: 16px;
+	--fc-radius-pill: 999px;
+	--fc-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+	--fc-font: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--fc-wrap: 1200px;
+}
+
+/* ============================================================
+   Base / reset ringan
+   ============================================================ */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: var(--fc-font);
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--fc-text);
+	background: var(--fc-bg);
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+a {
+	color: var(--fc-blue);
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--fc-blue-hover);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	margin: 0 0 0.5em;
+	color: var(--fc-title);
+	line-height: 1.25;
+	font-weight: 700;
+}
+
+p {
+	margin: 0 0 1em;
+}
+
+ul,
+ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 2px solid var(--fc-blue);
+	outline-offset: 2px;
+}
+
+/* Konten tetap terlihat tanpa JS: animasi hanya menambah transisi masuk. */
+.reveal {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.reveal {
+		transition: opacity 0.5s ease, transform 0.5s ease;
+	}
+	.reveal.in {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.fc-wrap {
+	max-width: var(--fc-wrap);
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.fc-section-title {
+	font-size: 32px;
+	margin-bottom: 28px;
+}
+
+/* Tombol & form (dipakai di semua halaman) */
+.fc-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 12px 26px;
+	border: 0;
+	border-radius: var(--fc-radius-pill);
+	background: var(--fc-blue);
+	color: #fff;
+	font-weight: 600;
+	font-size: 15px;
+	line-height: 1.2;
+	transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.fc-btn:hover {
+	background: var(--fc-blue-hover);
+	color: #fff;
+}
+
+.fc-btn:active {
+	transform: translateY(1px);
+}
+
+.fc-btn--ghost {
+	background: transparent;
+	border: 1px solid var(--fc-border);
+	color: var(--fc-title);
+}
+
+.fc-btn--ghost:hover {
+	background: var(--fc-bg-alt);
+	color: var(--fc-title);
+}
+
+.fc-btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.fc-field {
+	margin-bottom: 18px;
+}
+
+.fc-field label {
+	display: block;
+	margin-bottom: 7px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--fc-title);
+}
+
+.fc-field label .req {
+	color: var(--fc-red);
+}
+
+.fc-field input[type="text"],
+.fc-field input[type="email"],
+.fc-field input[type="tel"],
+.fc-field input[type="number"],
+.fc-field select,
+.fc-field textarea {
+	width: 100%;
+	padding: 12px 18px;
+	border: 1px solid var(--fc-border);
+	border-radius: var(--fc-radius-pill);
+	background: #fff;
+	font-size: 15px;
+}
+
+.fc-field textarea {
+	border-radius: 14px;
+	resize: vertical;
+	min-height: 96px;
+}
+
+.fc-field input:focus,
+.fc-field select:focus,
+.fc-field textarea:focus {
+	outline: none;
+	border-color: var(--fc-blue);
+	box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+.fc-field--error input,
+.fc-field--error select,
+.fc-field--error textarea {
+	border-color: var(--fc-red);
+}
+
+.fc-field-msg {
+	display: none;
+	margin-top: 6px;
+	font-size: 13px;
+	color: var(--fc-red);
+}
+
+.fc-field--error .fc-field-msg {
+	display: block;
+}
+
+.fc-notice {
+	display: none;
+	padding: 14px 18px;
+	margin-bottom: 20px;
+	border-radius: 12px;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.fc-notice--success {
+	display: block;
+	background: #dcfce7;
+	color: #166534;
+	border: 1px solid #86efac;
+}
+
+.fc-notice--error {
+	display: block;
+	background: #fee2e2;
+	color: #991b1b;
+	border: 1px solid #fca5a5;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.fc-header {
+	position: relative;
+	z-index: 50;
+	background: #fff;
+	border-bottom: 1px solid var(--fc-border);
+}
+
+.fc-header__inner {
+	max-width: var(--fc-wrap);
+	margin: 0 auto;
+	padding: 14px 24px;
+	display: flex;
+	align-items: center;
+	gap: 32px;
+}
+
+.fc-header__logo {
+	flex-shrink: 0;
+	line-height: 0;
+}
+
+.fc-header__logo img {
+	height: 52px;
+	width: auto;
+}
+
+.fc-header__nav {
+	flex: 1;
+}
+
+.fc-header__nav ul {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+}
+
+.fc-header__nav a {
+	color: var(--fc-title);
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.fc-header__nav a:hover {
+	color: var(--fc-blue);
+}
+
+.fc-header__nav .menu-item-has-children {
+	position: relative;
+}
+
+.fc-header__nav .menu-item-has-children > a::after {
+	content: "";
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin-left: 7px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg) translateY(-2px);
+}
+
+.fc-header__nav .sub-menu {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	min-width: 200px;
+	padding: 8px;
+	background: #fff;
+	border: 1px solid var(--fc-border);
+	border-radius: 12px;
+	box-shadow: var(--fc-shadow);
+}
+
+.fc-header__nav .menu-item-has-children:hover > .sub-menu,
+.fc-header__nav .menu-item-has-children:focus-within > .sub-menu {
+	display: block;
+}
+
+.fc-header__nav .sub-menu li {
+	display: block;
+}
+
+.fc-header__nav .sub-menu a {
+	display: block;
+	padding: 9px 12px;
+	border-radius: 8px;
+}
+
+.fc-header__nav .sub-menu a:hover {
+	background: var(--fc-bg-alt);
+}
+
+.fc-header__actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-left: auto;
+}
+
+.fc-header__search {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: 1px solid var(--fc-border);
+	border-radius: 50%;
+	color: var(--fc-title);
+	background: #fff;
+}
+
+.fc-header__search:hover {
+	border-color: var(--fc-blue);
+	color: var(--fc-blue);
+}
+
+.fc-header__search svg {
+	width: 18px;
+	height: 18px;
+}
+
+/* Header gelap di atas hero (halaman daftar) */
+.fc-header--dark {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	background: transparent;
+	border-bottom: 0;
+}
+
+.fc-header--dark .fc-header__nav a {
+	color: #fff;
+}
+
+.fc-header--dark .fc-header__nav a:hover {
+	color: var(--fc-blue-soft);
+}
+
+.fc-header--dark .fc-header__search {
+	background: rgba(255, 255, 255, 0.12);
+	border-color: rgba(255, 255, 255, 0.35);
+	color: #fff;
+}
+
+.fc-header--dark .fc-header__search:hover {
+	border-color: #fff;
+	color: #fff;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.fc-footer {
+	background: var(--fc-navy);
+	color: #cbd5e1;
+	font-size: 15px;
+}
+
+.fc-footer__top {
+	max-width: var(--fc-wrap);
+	margin: 0 auto;
+	padding: 56px 24px 40px;
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr;
+	gap: 48px;
+}
+
+.fc-footer__logo img {
+	height: 56px;
+	width: auto;
+	margin-bottom: 20px;
+}
+
+.fc-footer__brand strong {
+	display: block;
+	color: #fff;
+	font-size: 15px;
+	letter-spacing: 0.04em;
+	margin-bottom: 14px;
+}
+
+.fc-footer__brand address {
+	font-style: normal;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+	padding: 14px 0;
+	margin-bottom: 18px;
+	font-size: 14px;
+	line-height: 1.7;
+}
+
+.fc-footer__certs {
+	display: flex;
+	gap: 32px;
+}
+
+.fc-footer__certs span {
+	display: block;
+	font-size: 13px;
+	color: #94a3b8;
+	margin-bottom: 8px;
+}
+
+.fc-footer__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 16px;
+	border-radius: var(--fc-radius-pill);
+	background: #fff;
+	color: var(--fc-title);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+.fc-footer__badge--iso {
+	width: 46px;
+	height: 46px;
+	padding: 0;
+	justify-content: center;
+	border-radius: 50%;
+	font-size: 11px;
+}
+
+.fc-footer h3 {
+	color: #7ea4e8;
+	font-size: 17px;
+	font-weight: 500;
+	margin-bottom: 20px;
+}
+
+.fc-footer__nav a {
+	display: block;
+	color: #e2e8f0;
+	padding: 6px 0;
+}
+
+.fc-footer__nav a:hover {
+	color: #fff;
+}
+
+.fc-footer__help li {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	margin-bottom: 20px;
+}
+
+.fc-footer__help .fc-ico {
+	flex-shrink: 0;
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	background: var(--fc-blue);
+	color: #fff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.fc-footer__help .fc-ico svg {
+	width: 20px;
+	height: 20px;
+}
+
+.fc-footer__help strong {
+	display: block;
+	color: #fff;
+	font-weight: 600;
+}
+
+.fc-footer__help a {
+	color: #e2e8f0;
+}
+
+.fc-footer__help a:hover {
+	color: #fff;
+}
+
+.fc-footer__bottom {
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.fc-footer__bottom-inner {
+	max-width: var(--fc-wrap);
+	margin: 0 auto;
+	padding: 22px 24px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	font-size: 14px;
+}
+
+.fc-footer__social {
+	display: flex;
+	gap: 10px;
+}
+
+.fc-footer__social a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: var(--fc-blue);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.fc-footer__social a:hover {
+	background: var(--fc-blue-hover);
+	color: #fff;
+}
+
+.fc-footer__social svg {
+	width: 17px;
+	height: 17px;
+}
