@@ -195,5 +195,141 @@ function fc_flush_on_activate() {
 }
 add_action( 'after_switch_theme', 'fc_flush_on_activate' );
 
+/* ============================================================
+   Listing pelatihan: baca filter GET + bangun WP_Query
+   ============================================================ */
+
+/**
+ * Baca & validasi parameter filter dari $_GET.
+ * Nilai taksonomi yang tidak dikenal dibuang supaya query tidak rusak.
+ */
+function fc_get_filters() {
+	// Nama param GET memakai prefix f_ supaya tidak bentrok dengan query var
+	// taksonomi WP (mis. ?lokasi=jakarta akan di-redirect ke arsip taksonomi).
+	$filters = array(
+		'cari'        => isset( $_GET['cari'] ) ? sanitize_text_field( wp_unslash( $_GET['cari'] ) ) : '',
+		'kategori'    => isset( $_GET['f_kategori'] ) ? sanitize_key( wp_unslash( $_GET['f_kategori'] ) ) : '',
+		'metode'      => isset( $_GET['f_metode'] ) ? sanitize_key( wp_unslash( $_GET['f_metode'] ) ) : '',
+		'sertifikasi' => isset( $_GET['f_sertifikasi'] ) ? sanitize_key( wp_unslash( $_GET['f_sertifikasi'] ) ) : '',
+		'lokasi'      => isset( $_GET['f_lokasi'] ) ? sanitize_key( wp_unslash( $_GET['f_lokasi'] ) ) : '',
+		'urutkan'     => isset( $_GET['urutkan'] ) ? sanitize_key( wp_unslash( $_GET['urutkan'] ) ) : 'terbaru',
+	);
+
+	// Validasi slug taksonomi — yang tidak ada diabaikan.
+	$tax_map = array(
+		'kategori'    => 'kategori_pelatihan',
+		'metode'      => 'metode',
+		'sertifikasi' => 'sertifikasi',
+		'lokasi'      => 'lokasi',
+	);
+	foreach ( $tax_map as $key => $tax ) {
+		if ( '' !== $filters[ $key ] && ! get_term_by( 'slug', $filters[ $key ], $tax ) ) {
+			$filters[ $key ] = '';
+		}
+	}
+
+	if ( ! in_array( $filters['urutkan'], array( 'terbaru', 'terlama', 'judul', 'tanggal' ), true ) ) {
+		$filters['urutkan'] = 'terbaru';
+	}
+
+	return $filters;
+}
+
+/**
+ * Bangun WP_Query daftar pelatihan untuk satu seksi sertifikasi.
+ *
+ * @param string $sert_slug Slug taksonomi sertifikasi seksi ini.
+ * @param int    $paged     Halaman saat ini.
+ * @param array  $filters   Hasil fc_get_filters().
+ * @param int    $per_page  Jumlah kartu per halaman.
+ */
+function fc_listing_query( $sert_slug, $paged, $filters, $per_page = 12 ) {
+	$args = array(
+		'post_type'      => 'pelatihan',
+		'post_status'    => 'publish',
+		'posts_per_page' => $per_page,
+		'paged'          => max( 1, (int) $paged ),
+		'tax_query'      => array(
+			'relation' => 'AND',
+			array(
+				'taxonomy' => 'sertifikasi',
+				'field'    => 'slug',
+				'terms'    => $sert_slug,
+			),
+		),
+	);
+
+	if ( '' !== $filters['cari'] ) {
+		$args['s'] = $filters['cari'];
+	}
+
+	$extra_tax = array(
+		'kategori' => 'kategori_pelatihan',
+		'metode'   => 'metode',
+		'lokasi'   => 'lokasi',
+	);
+	foreach ( $extra_tax as $key => $tax ) {
+		if ( '' !== $filters[ $key ] ) {
+			$args['tax_query'][] = array(
+				'taxonomy' => $tax,
+				'field'    => 'slug',
+				'terms'    => $filters[ $key ],
+			);
+		}
+	}
+
+	// Filter sertifikasi dari select: bila beda dengan seksi, hasil kosong
+	// (tidak ada pelatihan yang punya dua nilai sertifikasi sekaligus).
+	if ( '' !== $filters['sertifikasi'] ) {
+		$args['tax_query'][] = array(
+			'taxonomy' => 'sertifikasi',
+			'field'    => 'slug',
+			'terms'    => $filters['sertifikasi'],
+		);
+	}
+
+	switch ( $filters['urutkan'] ) {
+		case 'terlama':
+			$args['orderby'] = 'date';
+			$args['order']   = 'ASC';
+			break;
+		case 'judul':
+			$args['orderby'] = 'title';
+			$args['order']   = 'ASC';
+			break;
+		case 'tanggal':
+			$args['meta_key'] = '_fc_tanggal_sort';
+			$args['orderby']  = 'meta_value';
+			$args['order']    = 'ASC';
+			break;
+		default: // terbaru
+			$args['orderby'] = 'date';
+			$args['order']   = 'DESC';
+			break;
+	}
+
+	return new WP_Query( $args );
+}
+
+/**
+ * URL halaman $page dengan mempertahankan semua param GET saat ini.
+ * Dipakai pagination dua seksi supaya tidak saling menimpa.
+ */
+function fc_page_url( $param, $page ) {
+	$url = remove_query_arg( $param );
+	if ( $page > 1 ) {
+		$url = add_query_arg( $param, $page, $url );
+	}
+	return $url;
+}
+
+/**
+ * Nomor halaman dari param GET (dipakai pagination dua seksi).
+ */
+function fc_page_param( $param ) {
+	$page = isset( $_GET[ $param ] ) ? (int) $_GET[ $param ] : 1;
+	return max( 1, $page );
+}
+
 // Handler form pendaftaran (admin-post.php).
 require_once FC_DIR . '/inc/form-handler.php';
