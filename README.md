@@ -105,7 +105,10 @@ implementation plan yang ditulis terpisah, lalu diuji di situs WordPress tes
 desktop 1280px + mobile 390px, dan cek tanpa JavaScript). Semua fungsi diuji
 langsung di browser sebelum diserahkan — bukan sekadar "kode selesai".
 
-**Yang saya perbaiki sendiri — [ISI SETELAH REVIEW]**
-<!-- TODO (pemilik): setelah meninjau tema ini, tulis di sini bagian mana
-     yang Anda ubah/perbaiki sendiri (mis. copy, warna, atau potongan kode),
-     lalu hapus baris TODO ini. -->
+**Yang saya perbaiki sendiri:**
+- Melakukan review visual dan menemukan bug ikon pencarian yang posisinya turun di HP, dari screenshot saya — lalu mengarahkan perbaikannya (perbaikan kodenya di commit `588215c`).
+- Memimpin pengujian akhir: menegaskan pemeriksaan HP harus tuntas dan meminta audit teliti sebelum submit — dari situ lahir audit 3, pemeriksaan 30 halaman detail, instalasi baru dari repo, dan Lighthouse.
+- Melakukan acceptance review di HP dan PC sebelum submit, dan memberi persetujuan push ke GitHub setelah semuanya bersih.
+- Menyiapkan repository GitHub dan akses deployment (Deploy Key), agar tema bisa di-push dengan riwayat commit yang utuh.
+- Menyiapkan dan menyediakan seluruh bahan desain — tiga screenshot — yang menjadi satu-satunya acuan pengerjaan tema.
+- Menetapkan kebijakan keterbukaan AI: bantuan AI ditulis jujur dan terbuka di README, sesuai aturan rekrutmen, bukan disembunyikan.

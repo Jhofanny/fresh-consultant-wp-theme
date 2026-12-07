@@ -26,6 +26,8 @@ $is_dark = is_front_page();
 		}
 	} elseif ( is_post_type_archive( 'pelatihan' ) ) {
 		$fc_desc = __( 'Daftar program pelatihan dan sertifikasi K3 dari PT Fresh Galang Mandiri, Yogyakarta.', 'fresh-consultant' );
+	} elseif ( is_page( 'pendaftaran' ) ) {
+		$fc_desc = __( 'Daftar pelatihan K3 dari PT Fresh Galang Mandiri, Yogyakarta. Isi formulir 3 langkah dan tim kami akan segera menghubungi Anda.', 'fresh-consultant' );
 	} elseif ( is_front_page() ) {
 		$fc_desc = __( 'Program pelatihan dan sertifikasi K3 dari PT Fresh Galang Mandiri, Yogyakarta. Cari pelatihan, daftar, dan raih sertifikasi Anda.', 'fresh-consultant' );
 	}
