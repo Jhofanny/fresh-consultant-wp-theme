@@ -494,6 +494,12 @@ button {
 	justify-content: center;
 	border-radius: 50%;
 	font-size: 11px;
+	line-height: 1;
+}
+
+.fc-footer__iso-row {
+	display: flex;
+	gap: 8px;
 }
 
 .fc-footer h3 {
@@ -902,4 +908,310 @@ button {
 .fc-pagination__arrow--disabled:hover {
 	background: #f1f5f9;
 	color: var(--fc-muted);
+}
+
+/* ============================================================
+   T4 — Halaman detail pelatihan
+   ============================================================ */
+
+.fc-notice[hidden] {
+	display: none;
+}
+
+/* Hero detail */
+.fc-detail-hero {
+	padding: 56px 0 40px;
+}
+
+.fc-detail-hero__inner {
+	display: grid;
+	grid-template-columns: 1.15fr 0.85fr;
+	gap: 56px;
+	align-items: center;
+}
+
+.fc-detail-hero__text h1 {
+	font-size: 36px;
+	line-height: 1.25;
+	margin-bottom: 20px;
+}
+
+.fc-detail-hero__badge {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 10px;
+	background: var(--fc-blue-soft);
+	color: var(--fc-blue);
+	font-size: 14px;
+	font-weight: 500;
+	padding: 12px 18px;
+	border-radius: 12px;
+	margin-bottom: 24px;
+}
+
+.fc-detail-hero__badge svg {
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+	margin-top: 1px;
+}
+
+.fc-detail-hero__foto img {
+	width: 100%;
+	height: 360px;
+	object-fit: cover;
+	border-radius: 18px;
+	box-shadow: var(--fc-shadow);
+}
+
+/* Baris meta */
+.fc-detail-meta {
+	border-top: 1px solid var(--fc-border);
+	border-bottom: 1px solid var(--fc-border);
+	padding: 18px 0;
+}
+
+.fc-detail-meta__inner {
+	display: flex;
+	gap: 64px;
+}
+
+.fc-detail-meta__item {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 15px;
+	color: var(--fc-title);
+	font-weight: 500;
+}
+
+.fc-detail-meta__item svg {
+	width: 20px;
+	height: 20px;
+	color: var(--fc-title);
+}
+
+/* Tab */
+.fc-tabs {
+	position: sticky;
+	top: 0;
+	z-index: 40;
+	background: #fff;
+	border-bottom: 1px solid var(--fc-border);
+}
+
+.fc-tabs__inner {
+	display: flex;
+	gap: 32px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.fc-tabs__inner::-webkit-scrollbar {
+	display: none;
+}
+
+.fc-tabs__link {
+	flex-shrink: 0;
+	padding: 16px 2px 14px;
+	color: var(--fc-title);
+	font-size: 15px;
+	font-weight: 600;
+	border-bottom: 3px solid transparent;
+	margin-bottom: -1px;
+}
+
+.fc-tabs__link:hover {
+	color: var(--fc-blue);
+}
+
+.fc-tabs__link.is-active {
+	color: var(--fc-blue);
+	border-bottom-color: var(--fc-blue);
+}
+
+/* Layout konten + sidebar */
+.fc-detail-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 360px;
+	gap: 56px;
+	align-items: start;
+	padding-top: 44px;
+	padding-bottom: 72px;
+}
+
+.fc-detail-section {
+	margin-bottom: 44px;
+	scroll-margin-top: 76px;
+}
+
+.fc-detail-section h2 {
+	font-size: 28px;
+	margin-bottom: 18px;
+}
+
+.fc-detail-section p {
+	font-size: 15.5px;
+}
+
+/* Checklist */
+.fc-checklist li {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	padding: 13px 4px;
+	font-size: 15px;
+	color: var(--fc-text);
+}
+
+.fc-checklist--card {
+	background: #f8fafc;
+	border-radius: 14px;
+	padding: 8px 20px;
+}
+
+.fc-checklist--card li + li {
+	border-top: 1px solid var(--fc-border);
+}
+
+.fc-check {
+	flex-shrink: 0;
+	width: 22px;
+	height: 22px;
+	margin-top: 1px;
+	color: var(--fc-title);
+	display: inline-flex;
+}
+
+.fc-check svg {
+	width: 20px;
+	height: 20px;
+}
+
+/* Accordion modul */
+.fc-acc {
+	margin-bottom: 14px;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.fc-acc__head {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 20px;
+	border: 0;
+	background: var(--fc-bg-alt);
+	color: var(--fc-title);
+	font-size: 15px;
+	font-weight: 600;
+	text-align: left;
+}
+
+.fc-acc__head svg {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+	transition: transform 0.25s ease;
+}
+
+.fc-acc.is-open .fc-acc__head svg {
+	transform: rotate(180deg);
+}
+
+.fc-acc__body {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.3s ease;
+	background: #f8fafc;
+}
+
+.fc-acc.is-open .fc-acc__body {
+	grid-template-rows: 1fr;
+}
+
+.fc-acc__inner {
+	overflow: hidden;
+}
+
+.fc-acc__inner .fc-checklist {
+	padding: 4px 20px 10px;
+}
+
+/* Tabel jadwal */
+.fc-table-wrap {
+	overflow-x: auto;
+	border-radius: 12px;
+}
+
+.fc-table {
+	width: 100%;
+	min-width: 480px;
+	border-collapse: separate;
+	border-spacing: 0;
+	font-size: 15px;
+}
+
+.fc-table th {
+	background: var(--fc-navy);
+	color: #fff;
+	text-align: left;
+	font-weight: 600;
+	padding: 14px 20px;
+}
+
+.fc-table th:first-child {
+	border-radius: 12px 0 0 0;
+}
+
+.fc-table th:last-child {
+	border-radius: 0 12px 0 0;
+}
+
+.fc-table td {
+	padding: 14px 20px;
+	border-bottom: 1px solid var(--fc-border);
+	color: var(--fc-text);
+}
+
+.fc-table tr:last-child td {
+	border-bottom: 0;
+}
+
+.fc-table tbody tr {
+	background: #fff;
+}
+
+.fc-table tbody tr:nth-child(even) {
+	background: #f8fafc;
+}
+
+/* Form sidebar */
+.fc-detail-sidebar {
+	position: sticky;
+	top: 76px;
+}
+
+.fc-form-card {
+	border: 1px solid var(--fc-border);
+	border-radius: 18px;
+	padding: 28px;
+	background: #fff;
+	box-shadow: var(--fc-shadow);
+}
+
+.fc-form-card .fc-field input[readonly] {
+	background: #f8fafc;
+	color: var(--fc-text);
+}
+
+/* Pelatihan terkait */
+.fc-related {
+	padding: 8px 0 80px;
+}
+
+.fc-related .fc-grid {
+	margin-bottom: 0;
 }
