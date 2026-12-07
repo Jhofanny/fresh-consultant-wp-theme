@@ -290,21 +290,24 @@ function fc_listing_query( $sert_slug, $paged, $filters, $per_page = 12 ) {
 
 	switch ( $filters['urutkan'] ) {
 		case 'terlama':
-			$args['orderby'] = 'date';
-			$args['order']   = 'ASC';
+			// Pelatihan paling lama (tanggal pelaksanaan paling awal) dulu.
+			$args['meta_key'] = '_fc_tanggal_sort';
+			$args['orderby']  = 'meta_value';
+			$args['order']    = 'ASC';
 			break;
 		case 'judul':
 			$args['orderby'] = 'title';
 			$args['order']   = 'ASC';
 			break;
-		case 'tanggal':
+		case 'tanggal': // Alias lama: sama dengan terlama.
 			$args['meta_key'] = '_fc_tanggal_sort';
 			$args['orderby']  = 'meta_value';
 			$args['order']    = 'ASC';
 			break;
-		default: // terbaru
-			$args['orderby'] = 'date';
-			$args['order']   = 'DESC';
+		default: // terbaru: tanggal pelatihan paling baru dulu.
+			$args['meta_key'] = '_fc_tanggal_sort';
+			$args['orderby']  = 'meta_value';
+			$args['order']    = 'DESC';
 			break;
 	}
 

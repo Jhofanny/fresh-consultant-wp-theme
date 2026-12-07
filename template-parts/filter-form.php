@@ -76,7 +76,6 @@ function fc_filter_options( $taxonomy, $selected ) {
 			<option value="terbaru"<?php selected( $filters['urutkan'], 'terbaru' ); ?>><?php esc_html_e( 'Urutkan: Terbaru', 'fresh-consultant' ); ?></option>
 			<option value="terlama"<?php selected( $filters['urutkan'], 'terlama' ); ?>><?php esc_html_e( 'Urutkan: Terlama', 'fresh-consultant' ); ?></option>
 			<option value="judul"<?php selected( $filters['urutkan'], 'judul' ); ?>><?php esc_html_e( 'Urutkan: Judul A–Z', 'fresh-consultant' ); ?></option>
-			<option value="tanggal"<?php selected( $filters['urutkan'], 'tanggal' ); ?>><?php esc_html_e( 'Urutkan: Tanggal Pelatihan', 'fresh-consultant' ); ?></option>
 		</select>
 	</div>
 </form>
