@@ -89,3 +89,111 @@ function fc_archive_title( $title ) {
 	return $title;
 }
 add_filter( 'get_the_archive_title', 'fc_archive_title' );
+
+/* ============================================================
+   CPT + taksonomi
+   ============================================================ */
+
+/**
+ * Daftarkan CPT "pelatihan" + 4 taksonomi + CPT privat "pendaftaran".
+ */
+function fc_register_post_types() {
+	register_post_type(
+		'pelatihan',
+		array(
+			'labels'       => array(
+				'name'          => __( 'Pelatihan', 'fresh-consultant' ),
+				'singular_name' => __( 'Pelatihan', 'fresh-consultant' ),
+				'add_new_item'  => __( 'Tambah Pelatihan', 'fresh-consultant' ),
+				'edit_item'     => __( 'Ubah Pelatihan', 'fresh-consultant' ),
+			),
+			'public'       => true,
+			'has_archive'  => true,
+			'rewrite'      => array( 'slug' => 'pelatihan' ),
+			'supports'     => array( 'title', 'editor', 'thumbnail' ),
+			'show_in_rest' => true,
+			'menu_icon'    => 'dashicons-welcome-learn-more',
+		)
+	);
+
+	$taxonomies = array(
+		'kategori_pelatihan' => __( 'Kategori', 'fresh-consultant' ),
+		'metode'             => __( 'Metode', 'fresh-consultant' ),
+		'lokasi'             => __( 'Lokasi', 'fresh-consultant' ),
+		'sertifikasi'        => __( 'Sertifikasi', 'fresh-consultant' ),
+	);
+
+	foreach ( $taxonomies as $slug => $label ) {
+		register_taxonomy(
+			$slug,
+			'pelatihan',
+			array(
+				'labels'            => array(
+					'name'          => $label,
+					'singular_name' => $label,
+				),
+				'hierarchical'      => true,
+				'public'            => true,
+				'show_admin_column' => true,
+				'show_in_rest'      => true,
+				'rewrite'           => array( 'slug' => $slug ),
+			)
+		);
+	}
+
+	// Pendaftaran: hanya terlihat di admin, tidak punya halaman publik.
+	register_post_type(
+		'pendaftaran',
+		array(
+			'labels'       => array(
+				'name'          => __( 'Pendaftaran', 'fresh-consultant' ),
+				'singular_name' => __( 'Pendaftaran', 'fresh-consultant' ),
+			),
+			'public'       => false,
+			'show_ui'      => true,
+			'show_in_menu' => true,
+			'supports'     => array( 'title' ),
+			'menu_icon'    => 'dashicons-clipboard',
+		)
+	);
+}
+add_action( 'init', 'fc_register_post_types' );
+
+/**
+ * Kolom admin untuk daftar pendaftaran (nama, email, HP, judul).
+ */
+function fc_pendaftaran_columns( $columns ) {
+	return array(
+		'cb'      => $columns['cb'],
+		'title'   => __( 'Nama', 'fresh-consultant' ),
+		'fc_judul' => __( 'Judul Pelatihan', 'fresh-consultant' ),
+		'fc_email' => __( 'Email', 'fresh-consultant' ),
+		'fc_hp'    => __( 'No HP', 'fresh-consultant' ),
+		'date'    => $columns['date'],
+	);
+}
+add_filter( 'manage_pendaftaran_posts_columns', 'fc_pendaftaran_columns' );
+
+function fc_pendaftaran_column_content( $column, $post_id ) {
+	$map = array(
+		'fc_judul' => '_fc_judul',
+		'fc_email' => '_fc_email',
+		'fc_hp'    => '_fc_hp',
+	);
+	if ( isset( $map[ $column ] ) ) {
+		echo esc_html( get_post_meta( $post_id, $map[ $column ], true ) );
+	}
+}
+add_action( 'manage_pendaftaran_posts_custom_column', 'fc_pendaftaran_column_content', 10, 2 );
+
+/**
+ * Flush rewrite rules saat tema diaktifkan (agar slug /pelatihan/ jalan).
+ */
+function fc_flush_on_activate() {
+	fc_register_post_types();
+	flush_rewrite_rules();
+}
+add_action( 'after_switch_theme', 'fc_flush_on_activate' );
+
+// Handler form pendaftaran (admin-post.php).
+require_once FC_DIR . '/inc/form-handler.php';
