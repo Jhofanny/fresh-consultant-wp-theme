@@ -204,6 +204,14 @@
 					valid = false;
 					fieldError(input, 'Format email tidak valid.');
 					firstBad = firstBad || input;
+				} else if (input.type === 'tel') {
+					// Samakan dengan validasi server (fc_valid_hp): 8–15 digit angka.
+					var digits = value.replace(/\D/g, '');
+					if (digits.length < 8 || digits.length > 15) {
+						valid = false;
+						fieldError(input, 'Nomor HP tidak valid (minimal 8 digit angka).');
+						firstBad = firstBad || input;
+					}
 				}
 			});
 			if (firstBad) {
