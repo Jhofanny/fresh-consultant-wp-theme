@@ -203,9 +203,9 @@ while ( have_posts() ) :
 						<tbody>
 							<?php foreach ( $jadwal as $row ) : ?>
 								<tr>
-									<td><?php echo esc_html( $row['tanggal'] ); ?></td>
-									<td><?php echo esc_html( ! empty( $row['tempat'] ) ? $row['tempat'] : '–' ); ?></td>
-									<td><?php echo esc_html( $row['kota'] ); ?></td>
+									<td data-label="<?php esc_attr_e( 'Tanggal', 'fresh-consultant' ); ?>"><?php echo esc_html( $row['tanggal'] ); ?></td>
+									<td data-label="<?php esc_attr_e( 'Tempat', 'fresh-consultant' ); ?>"><?php echo esc_html( ! empty( $row['tempat'] ) ? $row['tempat'] : '–' ); ?></td>
+									<td data-label="<?php esc_attr_e( 'Kota', 'fresh-consultant' ); ?>"><?php echo esc_html( $row['kota'] ); ?></td>
 								</tr>
 							<?php endforeach; ?>
 						</tbody>

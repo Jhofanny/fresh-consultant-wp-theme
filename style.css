@@ -1422,12 +1422,37 @@ button {
 	}
 }
 
+/* Tombol hamburger: hanya tampil di HP (diaktifkan di media query 820px). */
+.fc-header__toggle {
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	background: transparent;
+	border: 1px solid currentColor;
+	border-radius: 10px;
+	color: inherit;
+	cursor: pointer;
+}
+
+.fc-header__toggle span {
+	display: block;
+	width: 18px;
+	height: 2px;
+	margin: 2px 0;
+	background: currentColor;
+	border-radius: 2px;
+}
+
 @media (max-width: 820px) {
 	.fc-wrap {
 		padding: 0 16px;
 	}
 
-	/* Header: nav pindah ke baris bawah, bisa di-scroll horizontal. */
+	/* Header HP: menu jadi hamburger, dropdown vertikal. */
 	.fc-header__inner {
 		flex-wrap: wrap;
 		gap: 12px;
@@ -1438,25 +1463,110 @@ button {
 		height: 44px;
 	}
 
+	.fc-header__toggle {
+		display: inline-flex;
+	}
+
 	.fc-header__nav {
+		display: none;
 		order: 3;
 		flex-basis: 100%;
-		min-width: 0; /* supaya menu bisa menyusut & di-scroll, bukan memaksa lebar halaman */
+		min-width: 0;
+	}
+
+	.fc-header__nav.is-open {
+		display: block;
+		padding: 4px 12px;
+		background: #fff;
+		border: 1px solid var(--fc-border);
+		border-radius: 12px;
+		box-shadow: var(--fc-shadow);
+	}
+
+	.fc-header--dark .fc-header__nav.is-open {
+		background: rgba(6, 13, 31, .98);
+		border-color: rgba(255, 255, 255, .14);
 	}
 
 	.fc-header__nav ul {
-		gap: 20px;
-		overflow-x: auto;
-		scrollbar-width: none;
-		padding-bottom: 2px;
+		flex-direction: column;
+		gap: 0;
+		overflow: visible;
 	}
 
-	.fc-header__nav ul::-webkit-scrollbar {
+	.fc-header__nav ul > li > a {
+		display: block;
+		padding: 12px 4px;
+		border-top: 1px solid var(--fc-border);
+		white-space: normal;
+	}
+
+	.fc-header--dark .fc-header__nav ul > li > a {
+		border-top-color: rgba(255, 255, 255, .14);
+	}
+
+	.fc-header__nav .sub-menu {
+		position: static;
+		display: block;
+		min-width: 0;
+		padding: 0 0 0 16px;
+		background: transparent;
+		border: 0;
+		box-shadow: none;
+	}
+
+	.fc-header__nav .sub-menu a {
+		padding: 10px 12px;
+	}
+
+	/* Tab detail: beri isyarat tepi bahwa baris ini bisa di-scroll. */
+	.fc-tabs__inner {
+		-webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+		mask-image: linear-gradient(to right, #000 85%, transparent);
+	}
+
+	/* Tabel jadwal: jadi kartu bertumpuk supaya kolom Kota tidak terpotong. */
+	.fc-table-wrap {
+		overflow: visible;
+	}
+
+	.fc-table {
+		min-width: 0; /* batalkan min-width 480px versi desktop */
+	}
+
+	.fc-table thead {
 		display: none;
 	}
 
-	.fc-header__nav a {
-		white-space: nowrap;
+	.fc-table,
+	.fc-table tbody,
+	.fc-table tr,
+	.fc-table td {
+		display: block;
+	}
+
+	.fc-table tr {
+		margin-bottom: 12px;
+		padding: 6px 16px;
+		border: 1px solid var(--fc-border);
+		border-radius: 12px;
+	}
+
+	.fc-table td {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 10px 0;
+		border-bottom: 1px solid var(--fc-border);
+	}
+
+	.fc-table td:last-child {
+		border-bottom: 0;
+	}
+
+	.fc-table td::before {
+		content: attr(data-label);
+		font-weight: 600;
 	}
 
 	.fc-header__actions .fc-btn {

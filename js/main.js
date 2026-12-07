@@ -266,6 +266,32 @@
 		showStep(0);
 	}
 
+	/* ---------- Menu hamburger (HP) ---------- */
+	var toggle = document.querySelector('.fc-header__toggle');
+	var nav = document.getElementById('fc-menu-utama');
+	if (toggle && nav) {
+		toggle.addEventListener('click', function () {
+			var open = nav.classList.toggle('is-open');
+			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+			toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+		});
+		nav.addEventListener('click', function (e) {
+			if (e.target.closest('a')) {
+				nav.classList.remove('is-open');
+				toggle.setAttribute('aria-expanded', 'false');
+				toggle.setAttribute('aria-label', 'Buka menu');
+			}
+		});
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+				nav.classList.remove('is-open');
+				toggle.setAttribute('aria-expanded', 'false');
+				toggle.setAttribute('aria-label', 'Buka menu');
+				toggle.focus();
+			}
+		});
+	}
+
 	/* ---------- Animasi reveal (konten tetap terlihat tanpa JS) ---------- */
 	if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 		var revealObserver = new IntersectionObserver(function (entries) {
